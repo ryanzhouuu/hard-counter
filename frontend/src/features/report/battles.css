@@ -66,7 +66,11 @@
   background: var(--surface-hover);
 }
 
-.battle-row .mini-deck,
+.mini-side {
+  display: none;
+  gap: 4px;
+}
+
 .battle-vs {
   display: none;
 }
@@ -81,7 +85,7 @@
     font-size: 14px;
   }
 
-  .battle-row .mini-deck-opponent {
+  .mini-side-opponent {
     display: grid;
   }
 }
@@ -91,7 +95,7 @@
     grid-template-columns: 24px minmax(80px, 1fr) auto 16px auto 104px 28px 12px;
   }
 
-  .battle-row .mini-deck-player {
+  .mini-side-player {
     display: grid;
   }
 
@@ -226,7 +230,7 @@
   background: transparent;
 }
 
-.battle-open .battle-row .mini-deck,
+.battle-open .battle-row .mini-side,
 .battle-open .battle-row .battle-vs,
 .battle-open .battle-row .win-chance {
   visibility: hidden;
@@ -237,7 +241,8 @@
   animation: detail-in 160ms ease-out;
 }
 
-.duel {
+.duel,
+.duel-side {
   display: flex;
   flex-direction: column;
   gap: 16px;

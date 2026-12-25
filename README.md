@@ -14,6 +14,9 @@ relative to expectation.
 - Look up a player on demand through the backend's `/api/player-analysis` route.
   The web app shows the resulting report, including each battle's decks and
   estimated win chance.
+- See 2v2 battles in that report with all four decks. Their win chance averages the
+  log-odds of the four cross-team 1v1 matchups, so it ignores teammate synergy, and
+  they do not count toward schedule totals.
 - Build two eight-card decks in the web app's Matchup page and compare their
   predicted win chances, including tower troops when required by the selected model.
 

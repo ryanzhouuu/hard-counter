@@ -10,6 +10,8 @@ type Tower = Card & {
   level: number | null;
 };
 
+type Partner = { name: string; cards: Card[]; tower: Tower | null };
+
 type Ranked = { league: number; trophies: number | null; rank: number | null };
 
 type Battle = {
@@ -21,6 +23,8 @@ type Battle = {
   opponent_cards: Card[];
   player_tower: Tower | null;
   opponent_tower: Tower | null;
+  partner: Partner | null;
+  opponent_partner: Partner | null;
   skip_reason: string | null;
   win_probability: number | null;
   in_window: boolean;

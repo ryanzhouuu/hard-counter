@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { makeBattle } from "../../test/fixtures";
+import { makeBattle, makeTeamBattle } from "../../test/fixtures";
 import { BattleRow } from "./BattleRow";
 
 describe("BattleRow", () => {
@@ -108,5 +108,28 @@ describe("BattleRow", () => {
     await user.click(screen.getByRole("button", { name: /^Draw/ }));
     expect(screen.queryByRole("meter")).not.toBeInTheDocument();
     expect(screen.getByText("Draw", { selector: ".battle-skip-note" })).toBeInTheDocument();
+  });
+
+  it("shows both teams for a 2v2 battle", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <ul>
+        <BattleRow battle={makeTeamBattle({ win_probability: 0.56, timestamp: null })} />
+      </ul>,
+    );
+    expect(screen.getByText("Ana & Bo", { selector: ".battle-opponent" })).toBeInTheDocument();
+    expect(container.querySelectorAll(".mini-side-player .mini-deck")).toHaveLength(2);
+    expect(container.querySelectorAll(".mini-side-opponent .mini-deck")).toHaveLength(2);
+
+    await user.click(screen.getByRole("button", { name: /^Win/ }));
+
+    const decks = screen.getAllByRole("region").map((deck) => deck.getAttribute("aria-label"));
+    expect(decks).toEqual(["You deck", "Kai deck", "Ana deck", "Bo deck"]);
+    expect(screen.getByRole("region", { name: "Kai deck" })).not.toHaveClass("deck-mirrored");
+    expect(screen.getByRole("region", { name: "Bo deck" })).toHaveClass("deck-mirrored");
+    expect(screen.getByRole("meter", { name: "Your team's win chance" })).toBeInTheDocument();
+    expect(screen.getByText("Your team 56%")).toBeInTheDocument();
+    expect(screen.getByText("44% Ana & Bo")).toBeInTheDocument();
+    expect(screen.getByText("2v2", { selector: ".battle-meta" })).toBeInTheDocument();
   });
 });

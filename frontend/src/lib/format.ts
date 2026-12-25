@@ -45,6 +45,7 @@ function skipLabel(reason: string | null): string {
 
 function modeLabel(mode: string): string | null {
   if (mode.startsWith("Ranked1v1")) return "Ranked";
+  if (mode === "TeamVsTeam") return "2v2";
   return mode === "Ladder" ? "Ladder" : null;
 }
 

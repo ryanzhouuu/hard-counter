@@ -7,6 +7,7 @@ import {
   FILTER_LABELS,
   SORT_LABELS,
   arrangeBattles,
+  recentTest,
   type BattleFilter,
   type BattleSort,
 } from "../../lib/battleView";
@@ -43,9 +44,10 @@ function BattleList({ battles, windowFilled }: BattleListProps) {
   }));
   const scored = keyed.filter(({ battle }) => battle.skip_reason === null);
   const skipped = keyed.filter(({ battle }) => battle.skip_reason !== null);
-  const olderAll = windowFilled ? scored.filter(({ battle }) => !battle.in_window) : [];
+  const isRecent = recentTest(battles);
+  const olderAll = windowFilled ? scored.filter(({ battle }) => !isRecent(battle)) : [];
   const primary = arrangeBattles(
-    windowFilled ? scored.filter(({ battle }) => battle.in_window) : scored,
+    windowFilled ? scored.filter(({ battle }) => isRecent(battle)) : scored,
     filter,
     sort,
   );

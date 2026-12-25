@@ -32,12 +32,20 @@ function detailMeta(battle: Battle, upset: Upset | null): string {
     .join(" · ");
 }
 
-function ChanceBar({ probability, opponent }: { probability: number; opponent: string }) {
+function opponentLabel({ opponent_name, opponent_partner }: Battle): string {
+  return opponent_partner ? `${opponent_name} & ${opponent_partner.name}` : opponent_name;
+}
+
+type ChanceBarProps = { probability: number; opponent: string; isTeam: boolean };
+
+function ChanceBar({ probability, opponent, isTeam }: ChanceBarProps) {
   const you = percent(probability);
   return (
     <div className="chance-bar">
       <div className="chance-bar-labels num">
-        <span>You {you}</span>
+        <span>
+          {isTeam ? "Your team" : "You"} {you}
+        </span>
         <span>
           {percent(1 - probability)} {opponent}
         </span>
@@ -45,7 +53,7 @@ function ChanceBar({ probability, opponent }: { probability: number; opponent: s
       <div
         className="chance-bar-track"
         role="meter"
-        aria-label="Your win chance"
+        aria-label={isTeam ? "Your team's win chance" : "Your win chance"}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(probability * 100)}
@@ -63,6 +71,7 @@ function BattleRow({ battle }: BattleRowProps) {
   const detailId = useId();
   const outcome = OUTCOMES[battle.outcome];
   const upset = upsetOf(battle);
+  const opponent = opponentLabel(battle);
   return (
     <li className={open ? "battle battle-open" : "battle"}>
       <button
@@ -76,12 +85,18 @@ function BattleRow({ battle }: BattleRowProps) {
           <span aria-hidden="true">{outcome.letter}</span>
           <span className="visually-hidden">{outcome.label}</span>
         </span>
-        <span className="battle-opponent">{battle.opponent_name}</span>
-        <MiniDeck cards={battle.player_cards} className="mini-deck-player" />
+        <span className="battle-opponent">{opponent}</span>
+        <span className="mini-side mini-side-player">
+          <MiniDeck cards={battle.player_cards} />
+          {battle.partner && <MiniDeck cards={battle.partner.cards} />}
+        </span>
         <span className="battle-vs" aria-hidden="true">
           vs
         </span>
-        <MiniDeck cards={battle.opponent_cards} className="mini-deck-opponent" />
+        <span className="mini-side mini-side-opponent">
+          <MiniDeck cards={battle.opponent_cards} />
+          {battle.opponent_partner && <MiniDeck cards={battle.opponent_partner.cards} />}
+        </span>
         {battle.win_probability === null ? (
           <span className="battle-skip">{skipLabel(battle.skip_reason)}</span>
         ) : (
@@ -100,23 +115,46 @@ function BattleRow({ battle }: BattleRowProps) {
         {open && (
           <>
             <div className="duel">
-              <DeckGrid
-                label="You"
-                cards={battle.player_cards}
-                tower={battle.player_tower}
-                isPlayer
-              />
-              <DeckGrid
-                label={battle.opponent_name}
-                cards={battle.opponent_cards}
-                tower={battle.opponent_tower}
-                mirrored
-              />
+              <div className="duel-side">
+                <DeckGrid
+                  label="You"
+                  cards={battle.player_cards}
+                  tower={battle.player_tower}
+                  isPlayer
+                />
+                {battle.partner && (
+                  <DeckGrid
+                    label={battle.partner.name}
+                    cards={battle.partner.cards}
+                    tower={battle.partner.tower}
+                  />
+                )}
+              </div>
+              <div className="duel-side">
+                <DeckGrid
+                  label={battle.opponent_name}
+                  cards={battle.opponent_cards}
+                  tower={battle.opponent_tower}
+                  mirrored
+                />
+                {battle.opponent_partner && (
+                  <DeckGrid
+                    label={battle.opponent_partner.name}
+                    cards={battle.opponent_partner.cards}
+                    tower={battle.opponent_partner.tower}
+                    mirrored
+                  />
+                )}
+              </div>
             </div>
             {battle.win_probability === null ? (
               <p className="battle-skip-note">{skipLabel(battle.skip_reason)}</p>
             ) : (
-              <ChanceBar probability={battle.win_probability} opponent={battle.opponent_name} />
+              <ChanceBar
+                probability={battle.win_probability}
+                opponent={opponent}
+                isTeam={battle.partner !== null}
+              />
             )}
             <p className="battle-meta">{detailMeta(battle, upset)}</p>
           </>
