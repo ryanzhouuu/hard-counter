@@ -26,6 +26,24 @@ class LiveCard:
     icon_url: str | None
 
 
+def _deck(cards: tuple[LiveCard, ...]) -> tuple[str, ...]:
+    return tuple(card.identity for card in cards if card.identity is not None)
+
+
+@dataclass(frozen=True)
+class LivePartner:
+    """The second player on one side of a 2v2 battle."""
+
+    name: str
+    cards: tuple[LiveCard, ...]
+    tower: LiveTower
+
+    @property
+    def deck(self) -> tuple[str, ...]:
+        """Return identities only when the whole partner deck is known."""
+        return _deck(self.cards)
+
+
 @dataclass(frozen=True)
 class LiveBattle:
     """A recent battle retained for display even when it cannot be scored."""
@@ -40,16 +58,18 @@ class LiveBattle:
     skip_reason: str | None
     player_tower: LiveTower | None = None
     opponent_tower: LiveTower | None = None
+    partner: LivePartner | None = None
+    opponent_partner: LivePartner | None = None
 
     @property
     def player_deck(self) -> tuple[str, ...]:
         """Return identities only when the whole player deck is known."""
-        return tuple(card.identity for card in self.player_cards if card.identity is not None)
+        return _deck(self.player_cards)
 
     @property
     def opponent_deck(self) -> tuple[str, ...]:
         """Return identities only when the whole opponent deck is known."""
-        return tuple(card.identity for card in self.opponent_cards if card.identity is not None)
+        return _deck(self.opponent_cards)
 
 
 def _card_names(catalog: CardCatalog) -> dict[str, str]:
@@ -145,18 +165,27 @@ def _valid_deck(cards: tuple[LiveCard, ...]) -> str | None:
     return None
 
 
+def _partner(side: dict[str, object], names: dict[str, str]) -> LivePartner:
+    return LivePartner(
+        name=_text(side.get("name"), "Unknown player"),
+        cards=_cards(side, names),
+        tower=adapt_tower(side),
+    )
+
+
 def adapt_battle(
     raw: dict[str, object], tag: str, *, catalog: CardCatalog = CURRENT_CARD_CATALOG
 ) -> LiveBattle:
-    """Keep unsupported battles visible while admitting only decisive known 1v1 decks."""
+    """Keep unsupported battles visible while admitting only decisive known 1v1 and 2v2 decks."""
     teams = _objects(raw.get("team"))
     opponents = _objects(raw.get("opponent"))
     player_side = next((side for side in teams if side.get("tag") == tag), None)
-    other_sides = opponents
+    own_sides, other_sides = teams, opponents
     if player_side is None:
         player_side = next((side for side in opponents if side.get("tag") == tag), None)
-        other_sides = teams
-    other_side = other_sides[0] if len(other_sides) == 1 else {}
+        own_sides, other_sides = opponents, teams
+    is_2v2 = len(teams) == len(opponents) == 2
+    other_side = other_sides[0] if is_2v2 or len(other_sides) == 1 else {}
     game_mode = raw.get("gameMode")
     mode = (
         _text(cast(dict[str, object], game_mode).get("name")) if isinstance(game_mode, dict) else ""
@@ -165,6 +194,10 @@ def adapt_battle(
     names = _card_names(catalog)
     player_cards = _cards(player_side or {}, names)
     opponent_cards = _cards(other_side, names)
+    partner = opponent_partner = None
+    if is_2v2 and player_side is not None:
+        partner = _partner(next(side for side in own_sides if side is not player_side), names)
+        opponent_partner = _partner(other_sides[1], names)
     player_crowns = (player_side or {}).get("crowns")
     opponent_crowns = other_side.get("crowns")
     outcome = "unknown"
@@ -175,14 +208,16 @@ def adapt_battle(
     reason = None
     if player_side is None:
         reason = "player_not_in_battle"
-    elif len(teams) != 1 or len(opponents) != 1:
+    elif not is_2v2 and (len(teams) != 1 or len(opponents) != 1):
         reason = "team_battle"
     elif timestamp is None or outcome == "unknown":
         reason = "incomplete_battle"
     elif outcome == "draw":
         reason = "draw"
     else:
-        reason = _valid_deck(player_cards) or _valid_deck(opponent_cards)
+        decks = [player_cards, opponent_cards]
+        decks += [side.cards for side in (partner, opponent_partner) if side is not None]
+        reason = next((issue for deck in decks if (issue := _valid_deck(deck))), None)
     fingerprint = sha256(dumps(raw, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return LiveBattle(
         timestamp=timestamp,
@@ -195,4 +230,6 @@ def adapt_battle(
         skip_reason=reason,
         player_tower=adapt_tower(player_side or {}),
         opponent_tower=adapt_tower(other_side),
+        partner=partner,
+        opponent_partner=opponent_partner,
     )
