@@ -1,5 +1,5 @@
 {
-  "catalog_version": "official-cards:2026-10-12",
+  "catalog_version": "official-cards:2026-12-25",
   "entries": [
     [0, "knight", "knight", "base"],
     [1, "archers", "archers", "base"],
@@ -184,6 +184,10 @@
     [180, "hero berserker", "berserker", "hero"],
     [181, "hero ice wizard", "ice-wizard", "hero"],
     [182, "evo electro giant", "electro-giant", "evolution"],
-    [183, "hero electro wizard", "electro-wizard", "hero"]
+    [183, "hero electro wizard", "electro-wizard", "hero"],
+    [184, "evo giant", "giant", "evolution"],
+    [185, "evo mirror", "mirror", "evolution"],
+    [186, "evo archer queen", "archer-queen", "evolution"],
+    [187, "barbarian king", "barbarian-king", "champion"]
   ]
 }

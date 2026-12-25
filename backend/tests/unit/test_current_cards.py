@@ -20,10 +20,14 @@ def test_current_catalog_preserves_june_and_adds_released_forms() -> None:
         "ice-wizard:hero",
         "electro-giant:evolution",
         "electro-wizard:hero",
+        "giant:evolution",
+        "mirror:evolution",
+        "archer-queen:evolution",
+        "barbarian-king:champion",
     }
     assert old <= current
     assert len(KAGGLE_V6_CARDS.entries) == 176
-    assert len(CURRENT_CARD_CATALOG.entries) == 184
+    assert len(CURRENT_CARD_CATALOG.entries) == 188
 
 
 def test_current_attributes_cover_roots_and_isolate_balance_changes() -> None:
@@ -41,7 +45,7 @@ def test_current_attributes_cover_roots_and_isolate_balance_changes() -> None:
 
 
 def test_current_air_response_labels_preserve_historical_attributes() -> None:
-    assert CURRENT_CARD_ATTRIBUTES.version == "card-attributes:2026-10-01-r3"
+    assert CURRENT_CARD_ATTRIBUTES.version == "card-attributes:2026-12-25"
     expected = {
         "furnace": {"air_defense"},
         "goblin-hut": {"building", "air_defense"},
