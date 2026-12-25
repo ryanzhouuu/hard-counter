@@ -7,23 +7,34 @@ the packaged June defaults. Official snapshot preparation uses current inputs.
 
 ## Catalog snapshots
 
-The packaged `infrastructure/clash_royale/cards.json` snapshot includes 184
-deck identities as of October 12, 2026: the June identities plus
+The packaged `infrastructure/clash_royale/cards.json` snapshot includes 188
+deck identities as of December 25, 2026: the June identities plus
 Ronin, Minion Giant, Elite Barbarians Evolution, and Hero Valkyrie, Berserker,
 and Ice Wizard, followed by Electro Giant Evolution and Hero Electro Wizard
 from [the October release](https://support.supercell.com/clash-royale/en/articles/watts-new-october-2026.html).
 The October forms append source IDs 182 and 183 without renumbering earlier
 entries. Recent official battle logs confirm `evolutionLevel=1` for Electro Giant
 Evolution and `evolutionLevel=2` for Hero Electro Wizard, using their existing
-base API IDs and rarity-relative level offsets. The Kaggle catalog retains its
-original 176 identities.
-Its companion `clash_royale/attributes.json` adds Ronin and Minion Giant and sets
+base API IDs and rarity-relative level offsets.
+
+Source IDs 184 through 187 append Giant Evolution and Mirror Evolution from
+[the November release](https://support.supercell.com/clash-royale/en/articles/whats-new-november-2026.html),
+then Archer Queen Evolution and Barbarian King from
+[the December release](https://support.supercell.com/clash-royale/en/articles/whats-new-december-2026.html).
+Official battle logs mark all three Evolutions with `evolutionLevel=1`. Barbarian
+King is a Champion with API ID 26000108 and a maximum API level of 6. Archer Queen
+is the first Champion with an Evolution, which fills both the Hero and Evolution
+deck slots. The Kaggle catalog retains its original 176 identities.
+
+The companion `clash_royale/attributes.json` adds Ronin, Minion Giant, and
+Barbarian King. Barbarian King costs seven elixir and has no role: his attack hits
+only ground targets, and air damage comes only from his paid ability. The file sets
 Void to five elixir for current-era training. June inputs retain Void at three.
 Spirit Empress retains the existing three-elixir feature convention for its
 three/six-elixir deployment mechanic. Forms continue sharing base attributes.
 
-The `card-attributes:2026-10-01-r3` revision removes Furnace's obsolete building
-role and adds air-defense roles for Furnace, Goblin Hut, Zappies, Mother Witch,
+The October `card-attributes:2026-10-01-r3` revision removed Furnace's obsolete building
+role and added air-defense roles for Furnace, Goblin Hut, Zappies, Mother Witch,
 Royal Delivery, Goblin Curse, Rage, and Freeze. The [mechanics review](MECHANICS_REVIEW.md)
 records evidence and remaining limits. Roles are coarse capability labels, not
 guarantees of effective counters. The building role also includes offensive
@@ -49,7 +60,7 @@ token numbers, so each artifact keeps its exact catalog, attributes, vocabulary,
 feature definitions, and weights together.
 
 The partial mechanics research snapshot remains frozen at 182 card identities
-and does not yet cover these two October forms. Its feature studies require a
+and does not yet cover the October, November, or December additions. Its feature studies require a
 separately reviewed mechanics revision before using a vocabulary containing them.
 Current collection and pair-model dataset preparation use the updated identity
 catalog; existing frozen datasets and model vocabularies keep their exact inputs.

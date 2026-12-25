@@ -1,5 +1,5 @@
 {
-  "catalog_version": "official-cards:2026-09-27",
+  "catalog_version": "official-cards:2026-12-25",
   "cards": {
     "archer-queen": {"api_id":26000072,"max_api_level":6},
     "archers": {"api_id":26000001,"max_api_level":16},
@@ -9,6 +9,7 @@
     "bandit": {"api_id":26000046,"max_api_level":8},
     "barbarian-barrel": {"api_id":28000015,"max_api_level":11},
     "barbarian-hut": {"api_id":27000005,"max_api_level":14},
+    "barbarian-king": {"api_id":26000108,"max_api_level":6},
     "barbarians": {"api_id":26000008,"max_api_level":16},
     "bats": {"api_id":26000049,"max_api_level":16},
     "battle-healer": {"api_id":26000068,"max_api_level":14},

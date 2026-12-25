@@ -1,6 +1,6 @@
 # Mechanics review: October 2, 2026
 
-Current training attributes use `card-attributes:2026-10-01-r3`. This review corrects
+Current training attributes use `card-attributes:2026-12-25`. This review corrects
 eight coarse roles; it does not certify every card or establish model improvement.
 Costs, role column order, card identities, and base-role inheritance are unchanged.
 

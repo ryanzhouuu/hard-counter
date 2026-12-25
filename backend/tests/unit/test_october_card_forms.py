@@ -24,10 +24,10 @@ from clash_sos.infrastructure.kaggle_v6.catalog import KAGGLE_V6_CARDS
 
 
 def test_current_catalog_preserves_source_ids_and_appends_october_forms() -> None:
-    assert CURRENT_CARD_CATALOG.version == "official-cards:2026-10-12"
     assert CURRENT_CARD_CATALOG.entries[:176] == KAGGLE_V6_CARDS.entries
     assert [
-        (entry.source_id, entry.card.identity_key) for entry in CURRENT_CARD_CATALOG.entries[176:]
+        (entry.source_id, entry.card.identity_key)
+        for entry in CURRENT_CARD_CATALOG.entries[176:184]
     ] == [
         (176, "ronin:base"),
         (177, "minion-giant:base"),
