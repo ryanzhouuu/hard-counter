@@ -51,6 +51,7 @@ describe("labels", () => {
   it("names only observed live modes", () => {
     expect(modeLabel("Ranked1v1_NewArena2")).toBe("Ranked");
     expect(modeLabel("Ladder")).toBe("Ladder");
+    expect(modeLabel("TeamVsTeam")).toBe("2v2");
     expect(modeLabel("Friendly")).toBeNull();
   });
 });

@@ -39,11 +39,24 @@ function makeBattle(overrides: Partial<Battle> = {}): Battle {
     opponent_cards: cards(OPPONENT_DECK),
     player_tower: null,
     opponent_tower: null,
+    partner: null,
+    opponent_partner: null,
     skip_reason: null,
     win_probability: 0.62,
     in_window: true,
     ...overrides,
   };
+}
+
+function makeTeamBattle(overrides: Partial<Battle> = {}): Battle {
+  return makeBattle({
+    mode: "TeamVsTeam",
+    opponent_name: "Ana",
+    partner: { name: "Kai", cards: cards(PLAYER_DECK), tower: null },
+    opponent_partner: { name: "Bo", cards: cards(OPPONENT_DECK), tower: null },
+    in_window: false,
+    ...overrides,
+  });
 }
 
 function makeSchedule(overrides: Partial<Schedule> = {}): Schedule {
@@ -83,4 +96,4 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-export { cards, jsonResponse, makeAnalysis, makeBattle, makeSchedule };
+export { cards, jsonResponse, makeAnalysis, makeBattle, makeSchedule, makeTeamBattle };

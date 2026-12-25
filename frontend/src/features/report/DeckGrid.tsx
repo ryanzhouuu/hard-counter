@@ -1,9 +1,9 @@
 import type { Card, Tower } from "../../api/playerAnalysis";
 import { CardImage } from "./CardImage";
 
-function MiniDeck({ cards, className }: { cards: Card[]; className?: string }) {
+function MiniDeck({ cards }: { cards: Card[] }) {
   return (
-    <span className={className ? `mini-deck ${className}` : "mini-deck"} aria-hidden="true">
+    <span className="mini-deck" aria-hidden="true">
       {cards.map((card, index) => (
         <CardImage key={`${card.name}-${index}`} card={card} decorative />
       ))}

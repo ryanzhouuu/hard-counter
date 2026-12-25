@@ -21,6 +21,17 @@ function matches(battle: Battle, filter: BattleFilter): boolean {
   return true;
 }
 
+function battleTime(battle: Battle): number {
+  return battle.timestamp === null ? 0 : Date.parse(battle.timestamp);
+}
+
+/** 2v2 battles never enter the window, so they count as recent by age. */
+function recentTest(battles: Battle[]): (battle: Battle) => boolean {
+  const windowStart = Math.min(...battles.filter((battle) => battle.in_window).map(battleTime));
+  return (battle) =>
+    battle.in_window || (battle.partner !== null && battleTime(battle) >= windowStart);
+}
+
 function arrangeBattles<T extends { battle: Battle }>(
   items: T[],
   filter: BattleFilter,
@@ -31,5 +42,5 @@ function arrangeBattles<T extends { battle: Battle }>(
   return kept.sort((a, b) => (a.battle.win_probability ?? 1) - (b.battle.win_probability ?? 1));
 }
 
-export { BATTLE_FILTERS, BATTLE_SORTS, FILTER_LABELS, SORT_LABELS, arrangeBattles };
+export { BATTLE_FILTERS, BATTLE_SORTS, FILTER_LABELS, SORT_LABELS, arrangeBattles, recentTest };
 export type { BattleFilter, BattleSort };

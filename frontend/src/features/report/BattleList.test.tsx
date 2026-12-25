@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { makeBattle } from "../../test/fixtures";
+import { makeBattle, makeTeamBattle } from "../../test/fixtures";
 import { BattleList } from "./BattleList";
 
 describe("BattleList", () => {
@@ -102,5 +102,25 @@ describe("BattleList", () => {
     await user.click(screen.getByRole("button", { name: "Hide 1 older battle" }));
     await user.click(screen.getByRole("button", { name: "Upsets" }));
     expect(screen.queryByRole("button", { name: /older battle/ })).not.toBeInTheDocument();
+  });
+
+  it("places 2v2 battles by age because they never enter the window", async () => {
+    const user = userEvent.setup();
+    render(
+      <BattleList
+        windowFilled
+        battles={[
+          makeTeamBattle({ opponent_name: "New", timestamp: "2026-09-25T13:00:00Z" }),
+          makeBattle({ opponent_name: "Sora", timestamp: "2026-09-25T12:00:00Z" }),
+          makeTeamBattle({ opponent_name: "Old", timestamp: "2026-09-25T11:00:00Z" }),
+        ]}
+      />,
+    );
+    expect(screen.getByText("New & Bo")).toBeInTheDocument();
+    expect(screen.queryByText("Old & Bo")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Show 1 older battle" }));
+
+    expect(screen.getByText("Old & Bo")).toBeInTheDocument();
   });
 });
