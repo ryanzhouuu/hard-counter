@@ -27,6 +27,7 @@ TowerIdentity = Annotated[
 ]
 
 SLOT_KINDS = {"evolution": "evolution", "hero": "hero", "champion": "hero"}
+EVOLVED_CHAMPIONS = frozenset({"archer-queen:evolution"})
 
 
 class MatchupDeck(BaseModel):
@@ -44,10 +45,12 @@ class MatchupDeck(BaseModel):
     @model_validator(mode="after")
     def legal_slots(self) -> Self:
         kinds = [SLOT_KINDS.get(identity.rsplit(":", 1)[1]) for identity in self.cards]
-        evolutions, heroes = kinds.count("evolution"), kinds.count("hero")
+        evolutions = kinds.count("evolution")
+        heroes = kinds.count("hero") + len(EVOLVED_CHAMPIONS.intersection(self.cards))
         if evolutions > 2 or heroes > 2 or evolutions + heroes > 3:
             raise ValueError(
-                "Use at most 2 Evolutions, 2 Heroes or Champions, and 3 special cards."
+                "Use at most 2 Evolutions, 2 Heroes or Champions, and 3 special cards. "
+                "Evo Archer Queen counts as both."
             )
         return self
 
