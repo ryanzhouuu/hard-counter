@@ -28,7 +28,7 @@ still requires working Blob access.
 
 The `hard-counter-models` private Blob store is connected to Preview and
 Production. Its archive contains the complete
-`official-ranked16-june-finetuned-pair-20261013-v1` artifact.
+`official-ranked16-december-finetuned-pair-20261231-v1` artifact.
 
 For a new Vercel project, create and connect a private store:
 

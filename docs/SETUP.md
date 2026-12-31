@@ -115,7 +115,7 @@ The tag can also omit `#`; `window` accepts 1–30 eligible recent battles. The
 response includes recent battles, per-battle deck estimates, and rolling schedule
 metrics when enough eligible battles are available. Only decisive 1v1 battles
 with two complete, known eight-card decks are scored. Current battles use the
-selected model beyond its June 2026 training population; treat these as
+selected model beyond its training period; treat these as
 extrapolated estimates. The lookup does not store battle history.
 
 ## Prepare ranked data
