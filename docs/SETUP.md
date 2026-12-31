@@ -99,6 +99,7 @@ elixir costs are nullable; unavailable metadata does not block predictions.
 Omit `tower` for deck-only artifacts. Each deck requires eight distinct root
 cards; a base card and its evolution cannot occupy separate slots. Each deck allows
 at most two Evolutions, two Heroes/Champions combined, and three special cards total.
+Evo Archer Queen counts as both an Evolution and a Champion.
 Successful responses contain `side_a_win_probability`, `side_b_win_probability`, and
 model provenance. Invalid or unsupported inputs return 422; an unavailable
 artifact or missing ML runtime returns 503. Manual predictions are not saved.

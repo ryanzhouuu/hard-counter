@@ -37,3 +37,21 @@ def test_legal_slot_use_is_accepted(forms: tuple[str, ...]) -> None:
 def test_slot_overflow_is_rejected(forms: tuple[str, ...]) -> None:
     with pytest.raises(ValidationError, match="at most 2 Evolutions"):
         MatchupDeck(cards=deck(*forms))
+
+
+@pytest.mark.parametrize(
+    "forms",
+    [(), ("evolution",), ("hero",), ("champion",)],
+)
+def test_evo_archer_queen_leaves_one_wild_slot(forms: tuple[str, ...]) -> None:
+    cards = ("archer-queen:evolution", *deck(*forms)[:7])
+    assert MatchupDeck(cards=cards).cards == cards
+
+
+@pytest.mark.parametrize(
+    "forms",
+    [("evolution", "evolution"), ("hero", "champion"), ("evolution", "hero")],
+)
+def test_evo_archer_queen_fills_hero_and_evolution_slots(forms: tuple[str, ...]) -> None:
+    with pytest.raises(ValidationError, match="Evo Archer Queen counts as both"):
+        MatchupDeck(cards=("archer-queen:evolution", *deck(*forms)[:7]))

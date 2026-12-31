@@ -24,6 +24,17 @@ describe("slotLayout", () => {
     expect(slotLayout(all)).toEqual(["f:base", "g:base", "h:base", ...base]);
     expect(slotLayout([])).toEqual(Array(8).fill(null));
   });
+
+  it("gives Evo Archer Queen the evolution slot and moves other specials to wild", () => {
+    const queen = "archer-queen:evolution";
+    expect(slotLayout(["x:evolution", queen, ...base, "f:base"])).toEqual([
+      queen,
+      "f:base",
+      "x:evolution",
+      ...base,
+    ]);
+    expect(slotLayout([queen, "h:hero"]).slice(0, 3)).toEqual([queen, null, "h:hero"]);
+  });
 });
 
 describe("blockReason", () => {
@@ -36,5 +47,18 @@ describe("blockReason", () => {
     );
     expect(blockReason(["x:evolution", "y:evolution", "h:hero"], "f:base")).toBeNull();
     expect(blockReason([...base, "f:base", "g:base", "h:base"], "i:base")).toBe("Deck complete");
+  });
+
+  it("counts Evo Archer Queen as both an evolution and a hero", () => {
+    const queen = "archer-queen:evolution";
+    expect(blockReason([queen], "x:evolution")).toBeNull();
+    expect(blockReason([queen], "h:hero")).toBeNull();
+    expect(blockReason([queen, "x:evolution"], "h:hero")).toBe("No special slots left");
+    expect(blockReason([queen, "h:hero"], "q:champion")).toBe("Hero slots full");
+    expect(blockReason([queen, "x:evolution"], "y:evolution")).toBe("Evolution slots full");
+    expect(blockReason(["x:evolution", "h:hero"], queen)).toBe("No special slots left");
+    expect(blockReason(["h:hero", "q:champion"], queen)).toBe("Hero slots full");
+    expect(blockReason(["x:evolution"], queen)).toBeNull();
+    expect(blockReason(["h:hero"], queen)).toBeNull();
   });
 });
