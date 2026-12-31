@@ -18,10 +18,11 @@ relative to expectation.
   predicted win chances, including tower troops when required by the selected model.
 
 Model outputs estimate matchups under an equal-skill assumption.
-The attention model was trained on June 2026 ranked level-16 battles and assumes
-equal player skill. Current battle estimates extend beyond that training population;
-identities absent from the selected artifact are skipped. Tower-aware estimates
-require a new trained artifact; existing deck-only artifacts remain compatible.
+The deployed model was trained on June 2026 ranked level-16 battles, then fine-tuned
+on battles from September 24 to October 11 and December 17 to 29, 2026. Later battle
+estimates extend beyond that training population; identities absent from the selected
+artifact are skipped. Tower-aware estimates require a new trained artifact; existing
+deck-only artifacts remain compatible.
 Live battle history is not saved locally.
 
 ## Development
