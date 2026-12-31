@@ -23,6 +23,40 @@ describe("CardImage", () => {
     expect(screen.getByText("Knight")).toBeInTheDocument();
   });
 
+  it.each(["cardevolutions", "cardheroes"])("tries base art when %s art fails", (folder) => {
+    const formUrl = KNIGHT.icon_url.replace("/cards/", `/${folder}/`);
+    render(<CardImage card={{ name: "Knight", icon_url: formUrl }} />);
+    const image = () => screen.getByRole("img", { name: "Knight" });
+    expect(image()).toHaveAttribute("src", formUrl);
+
+    fireEvent.error(image());
+    expect(image()).toHaveAttribute("src", KNIGHT.icon_url);
+
+    fireEvent.error(image());
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(screen.getByText("Knight")).toBeInTheDocument();
+  });
+
+  it("shows fan kit art while the official Evo Archer Queen image is missing", () => {
+    const filename = "p7OQmOAFTery7zCzlpDdm-LOD1kINTm42AwIHchZfWk.png";
+    const officialUrl = `https://api-assets.clashroyale.com/cardevolutions/300/${filename}`;
+    render(<CardImage card={{ name: "Evo Archer Queen", icon_url: officialUrl }} />);
+    const image = () => screen.getByRole("img", { name: "Evo Archer Queen" });
+    expect(image()).toHaveAttribute("src", officialUrl);
+
+    fireEvent.error(image());
+    expect(image()).toHaveAttribute(
+      "src",
+      "https://media.ffycdn.net/eu/supercell/xz3VSQTeBuz2HNLsFLma.png?width=285",
+    );
+
+    fireEvent.error(image());
+    expect(image()).toHaveAttribute(
+      "src",
+      `https://api-assets.clashroyale.com/cards/300/${filename}`,
+    );
+  });
+
   it("uses a named tile when no image is available", () => {
     render(<CardImage card={{ name: "Future Card", icon_url: null }} />);
 
